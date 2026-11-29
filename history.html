@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview History | InterviewSaathi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        .back-btn {
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        main {
+            width: 86%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 11px;
+            padding: 22px;
+        }
+
+        .summary-card p {
+            color: #94a3b8;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-card h2 {
+            color: #38bdf8;
+            font-size: 27px;
+        }
+
+        .section-title {
+            margin-bottom: 18px;
+            color: #38bdf8;
+        }
+
+        .interview-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.interview-details {
+    display: none;
+    margin-top: 20px;
+}
+
+.interview-details.show {
+    display: block;
+}
+
+.details-btn {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.details-btn:hover {
+    background: #0369a1;
+}
+
+        .interview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .interview-header h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .meta {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .score-badge {
+            background: #083344;
+            color: #67e8f9;
+            border: 1px solid #0e7490;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .question-block {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .question-block h4 {
+            color: #7dd3fc;
+            margin-bottom: 12px;
+        }
+
+        .detail-label {
+            color: #38bdf8;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 14px 0 7px;
+        }
+
+        .detail-text {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .evaluation {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #334155;
+        }
+
+        .score-text {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .empty, .loading, .error {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 45px 20px;
+            text-align: center;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .empty h2 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .error {
+            color: #fca5a5;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                width: 90%;
+                margin: 25px auto;
+            }
+
+            .interview-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>InterviewSaathi</h2>
+    <a href="dashboard.html" class="back-btn">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <h1>📚 Interview History</h1>
+        <p>
+            Review your previous mock interviews, answers,
+            AI scores and personalized feedback.
+        </p>
+    </section>
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <p>Total Interviews</p>
+            <h2 id="totalInterviews">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Questions Answered</p>
+            <h2 id="totalQuestions">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Average AI Score</p>
+            <h2 id="averageScore">--</h2>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Previous Interviews</h2>
+
+    <div id="historyList">
+        <div class="loading">
+            Loading your interview history...
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 InterviewSaathi. Your personal interview preparation assistant.
+</footer>
+
+<script type="module">
+
+    import { supabase } from "./supabase.js";
+
+    const historyList = document.getElementById("historyList");
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined && text !== null) {
+            element.textContent = text;
+        }
+
+        return element;
+    }
+
+    function addDetail(parent, label, value) {
+
+        if (!value || (Array.isArray(value) && value.length === 0)) {
+            return;
+        }
+
+        parent.appendChild(
+            createElement("p", "detail-label", label)
+        );
+
+        const content = Array.isArray(value)
+            ? value.join("\n• ")
+            : String(value);
+
+        parent.appendChild(
+            createElement("p", "detail-text",
+                Array.isArray(value) ? "• " + content : content
+            )
+        );
+    }
+
+    function getAnswers(answers) {
+
+        if (Array.isArray(answers)) {
+            return answers;
+        }
+
+        if (answers && typeof answers === "object") {
+            return Object.values(answers);
+        }
+
+        return [];
+    }
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "Date unavailable";
+        }
+
+        return new Date(dateValue).toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function createQuestionBlock(item, index) {
+
+        const block = createElement("div", "question-block");
+
+        block.appendChild(
+            createElement("h4", "", "Question " + (index + 1))
+        );
+
+        addDetail(block, "INTERVIEW QUESTION", item.question);
+        addDetail(block, "YOUR ANSWER", item.answer);
+
+        const evaluation = item.evaluation;
+
+        if (!evaluation) {
+
+            addDetail(
+                block,
+                "AI EVALUATION",
+                "Evaluation details are not available for this answer."
+            );
+
+            return block;
+        }
+
+        const evaluationSection = createElement("div", "evaluation");
+
+        if (
+            evaluation.score !== undefined &&
+            evaluation.score !== null &&
+            String(evaluation.score).trim() !== ""
+        ) {
+            evaluationSection.appendChild(
+                createElement(
+                    "p",
+                    "score-text",
+                    "AI Score: " + evaluation.score + "/100"
+                )
+            );
+        }
+
+        addDetail(
+            evaluationSection,
+            "STRENGTHS",
+            evaluation.strengths
+        );
+
+        addDetail(
+            evaluationSection,
+            "AREAS TO IMPROVE",
+            evaluation.improvements
+        );
+
+        addDetail(
+            evaluationSection,
+            "SUGGESTED ANSWER",
+            evaluation.suggested_answer
+        );
+
+        addDetail(
+            evaluationSection,
+            "OVERALL FEEDBACK",
+            evaluation.overall_feedback
+        );
+
+        block.appendChild(evaluationSection);
+
+        return block;
+    }
+
+    
+function createInterviewCard(interview) {
+
+const card = createElement("article", "interview-card");
+
+const answers = getAnswers(interview.answers);
+
+const evaluatedScores = answers
+    .filter(item =>
+        item &&
+        item.evaluation &&
+        item.evaluation.score !== undefined &&
+        item.evaluation.score !== null &&
+        String(item.evaluation.score).trim() !== ""
+    )
+    .map(item => Number(item.evaluation.score))
+    .filter(score =>
+        Number.isFinite(score) &&
+        score >= 0 &&
+        score <= 100
+    );
+
+const averageScore = evaluatedScores.length
+    ? Math.round(
+        evaluatedScores.reduce((sum, score) => sum + score, 0) /
+        evaluatedScores.length
+    )
+    : null;
+
+const header = createElement("div", "interview-header");
+
+const heading = document.createElement("div");
+
+const category = (interview.category || "General").toString();
+
+heading.appendChild(
+    createElement(
+        "h3",
+        "",
+        category.charAt(0).toUpperCase() + category.slice(1) + " Interview"
+    )
+);
+
+heading.appendChild(
+    createElement("p", "meta", "Date: " + formatDate(interview.created_at))
+);
+
+heading.appendChild(
+    createElement(
+        "p",
+        "meta",
+        "Language: " +
+        (interview.language === "hi-IN" ? "Hindi" : "English")
+    )
+);
+
+heading.appendChild(
+    createElement(
+        "p",
+        "meta",
+        "Questions answered: " + answers.filter(item =>
+            item &&
+            typeof item.answer === "string" &&
+            item.answer.trim() !== ""
+        ).length
+    )
+);
+
+const badge = createElement(
+    "div",
+    "score-badge",
+    averageScore !== null
+        ? averageScore + "/100"
+        : "Not evaluated"
+);
+
+header.append(heading, badge);
+card.appendChild(header);
+
+// Hidden details section
+
+const details = createElement("div", "interview-details");
+
+answers.forEach((item, index) => {
+
+    if (!item) return;
+
+    details.appendChild(
+        createQuestionBlock(item, index)
+    );
+
+});
+
+// Show More / Show Less button
+
+const toggleButton = createElement(
+    "button",
+    "details-btn",
+    "View Details"
+);
+
+toggleButton.type = "button";
+
+toggleButton.addEventListener("click", () => {
+
+    const isOpen = details.classList.toggle("show");
+
+    toggleButton.textContent = isOpen
+        ? "Show Less ↑"
+        : "View Details ↓";
+
+});
+
+if (answers.length === 0) {
+    details.appendChild(
+        createElement(
+            "p",
+            "detail-text",
+            "No answers were saved for this interview."
+        )
+    );
+}
+
+card.appendChild(toggleButton);
+card.appendChild(details);
+
+return {
+    element: card,
+    questionCount: answers.filter(item =>
+        item &&
+        typeof item.answer === "string" &&
+        item.answer.trim() !== ""
+    ).length,
+    scores: evaluatedScores
+};
+}
+
+
+    async function loadHistory() {
+
+        try {
+
+            const {
+                data: { user },
+                error: authError
+            } = await supabase.auth.getUser();
+
+            if (authError) throw authError;
+
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const {
+                data: interviews,
+                error
+            } = await supabase
+                .from("interviews")
+                .select("id, category, language, answers, created_at")
+                .eq("user_id", user.id)
+                .order("created_at", { ascending: false });
+
+            if (error) throw error;
+
+            const sessions = interviews || [];
+
+            document.getElementById("totalInterviews").textContent =
+                sessions.length;
+
+            let totalQuestions = 0;
+            let allScores = [];
+
+            historyList.innerHTML = "";
+
+            if (sessions.length === 0) {
+
+                historyList.appendChild(
+                    createElement("div", "empty")
+                );
+
+                const empty = historyList.firstElementChild;
+
+                empty.appendChild(
+                    createElement("h2", "", "No Interview History Yet")
+                );
+
+                empty.appendChild(
+                    createElement(
+                        "p",
+                        "",
+                        "Complete your first voice mock interview to see your previous sessions, answers and AI feedback here."
+                    )
+                );
+
+                document.getElementById("averageScore").textContent = "--";
+
+                return;
+            }
+
+            sessions.forEach(interview => {
+
+                const result = createInterviewCard(interview);
+
+                historyList.appendChild(result.element);
+
+                totalQuestions += result.questionCount;
+                allScores.push(...result.scores);
+
+            });
+
+            document.getElementById("totalQuestions").textContent =
+                totalQuestions;
+
+            if (allScores.length > 0) {
+
+                const average =
+                    allScores.reduce((sum, score) => sum + score, 0) /
+                    allScores.length;
+
+                document.getElementById("averageScore").textContent =
+                    Math.round(average) + "/100";
+
+            } else {
+
+                document.getElementById("averageScore").textContent = "--";
+
+            }
+
+        } catch (error) {
+
+            console.error("History loading error:", error);
+
+            historyList.innerHTML = "";
+
+            const errorBox = createElement("div", "error");
+
+            errorBox.appendChild(
+                createElement("h3", "", "Unable to Load Interview History")
+            );
+
+            errorBox.appendChild(
+                createElement("p", "", error.message)
+            );
+
+            historyList.appendChild(errorBox);
+
+        }
+    }
+
+    loadHistory();
+
+</script>
+
+</body>
+</html>

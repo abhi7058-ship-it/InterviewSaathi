@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | InterviewSaathi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        button {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        header button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        main {
+            width: 86%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #cbd5e1;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .analytics {
+            margin-top: 30px;
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .analytics h2 {
+            color: #38bdf8;
+            margin-bottom: 18px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .metric-card {
+            background: #0f172a;
+            padding: 22px;
+            border: 1px solid #334155;
+            border-radius: 10px;
+        }
+
+        .metric-card p {
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .metric-card h3 {
+            color: #38bdf8;
+            font-size: 28px;
+        }
+
+        .chart-container {
+            margin-top: 25px;
+            padding: 20px;
+            background: #0f172a;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .chart-container h3 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 15px;
+            min-height: 190px;
+            overflow-x: auto;
+        }
+
+        .bar-item {
+            flex: 1;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .bar-track {
+            height: 140px;
+            background: #1e293b;
+            border-radius: 7px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            width: 100%;
+            background: #0284c7;
+            border-radius: 7px;
+        }
+
+        .bar-item p {
+            color: #cbd5e1;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .bar-item strong {
+            display: block;
+            color: #7dd3fc;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .analytics-message {
+            margin-top: 20px;
+            padding: 15px;
+            background: #102338;
+            border: 1px solid #0e7490;
+            border-radius: 8px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .analytics-note {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                width: 90%;
+            }
+
+            .analytics {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>InterviewSaathi</h2>
+    <button id="logoutButton">Logout</button>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h1 id="welcomeMessage">Welcome!</h1>
+        <p>Your personal interview preparation space.</p>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h2>🎤 Voice Mock Interview</h2>
+            <p>Practice answering interview questions using your voice in English or Hindi.</p>
+            <button id="startInterview">Start Interview</button>
+        </div>
+
+        <div class="card">
+            <h2>📚 Interview History</h2>
+            <p>Review your previous practice sessions, answers and AI feedback.</p>
+            <button id="historyButton">View History</button>
+        </div>
+
+        <div class="card">
+            <h2>👤 My Profile</h2>
+            <p>Manage your personal information, education, technical skills and career preferences.</p>
+            <button id="profileButton">View Profile</button>
+        </div>
+
+    </section>
+
+    <section class="analytics" id="analyticsSection">
+
+        <h2>📊 Performance Analytics</h2>
+
+        <div class="analytics-grid">
+
+            <div class="metric-card">
+                <p>Total Interviews</p>
+                <h3 id="totalInterviews">0</h3>
+            </div>
+
+            <div class="metric-card">
+                <p>Questions Answered</p>
+                <h3 id="totalQuestions">0</h3>
+            </div>
+
+            <div class="metric-card">
+                <p>Average AI Score</p>
+                <h3 id="averageScore">--</h3>
+            </div>
+
+            <div class="metric-card">
+                <p>Best AI Score</p>
+                <h3 id="bestScore">--</h3>
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+
+            <h3>Interview Performance Trend</h3>
+
+            <div class="chart-bars" id="performanceChart">
+                <p>Loading performance data...</p>
+            </div>
+
+            <p class="analytics-note">
+                Showing the last 7 evaluated interviews.
+            </p>
+
+        </div>
+
+        <div class="analytics-message" id="analyticsMessage">
+            Complete mock interviews to track your progress.
+        </div>
+
+    </section>
+
+</main>
+
+<script type="module">
+
+    import { supabase } from "./supabase.js";
+
+    let currentUser = null;
+
+    async function loadDashboard() {
+
+        try {
+
+            const {
+                data: { user },
+                error
+            } = await supabase.auth.getUser();
+
+            if (error || !user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            currentUser = user;
+
+            const metadata = user.user_metadata || {};
+
+            document.getElementById("welcomeMessage").textContent =
+                "Welcome, " + (metadata.full_name || "Student") + "!";
+
+            await loadPerformanceAnalytics();
+
+        } catch (error) {
+
+            console.error("Dashboard error:", error);
+
+            document.getElementById("analyticsMessage").textContent =
+                "Unable to load dashboard: " + error.message;
+
+        }
+    }
+
+    async function loadPerformanceAnalytics() {
+
+        const totalInterviewsEl =
+            document.getElementById("totalInterviews");
+
+        const totalQuestionsEl =
+            document.getElementById("totalQuestions");
+
+        const averageScoreEl =
+            document.getElementById("averageScore");
+
+        const bestScoreEl =
+            document.getElementById("bestScore");
+
+        const chart =
+            document.getElementById("performanceChart");
+
+        const message =
+            document.getElementById("analyticsMessage");
+
+        try {
+
+            const {
+                data: interviews,
+                error
+            } = await supabase
+                .from("interviews")
+                .select("id, answers, created_at")
+                .eq("user_id", currentUser.id)
+                .order("created_at", { ascending: false });
+
+            if (error) throw error;
+
+            const sessions = interviews || [];
+
+            let totalQuestions = 0;
+            let allScores = [];
+
+            const interviewScores = sessions.map(interview => {
+
+                const answers = interview.answers || {};
+
+                const items = Array.isArray(answers)
+                    ? answers
+                    : Object.values(answers);
+
+                const validAnswers = items.filter(item =>
+                    item &&
+                    typeof item.answer === "string" &&
+                    item.answer.trim() !== ""
+                );
+
+                totalQuestions += validAnswers.length;
+
+                const scores = validAnswers
+                    .filter(item =>
+                        item.evaluation &&
+                        item.evaluation.score !== null &&
+                        item.evaluation.score !== undefined &&
+                        String(item.evaluation.score).trim() !== ""
+                    )
+                    .map(item => Number(item.evaluation.score))
+                    .filter(score =>
+                        Number.isFinite(score) &&
+                        score >= 0 &&
+                        score <= 100
+                    );
+
+                allScores.push(...scores);
+
+                const average = scores.length
+                    ? scores.reduce((sum, score) => sum + score, 0) / scores.length
+                    : null;
+
+                return {
+                    average: average
+                };
+
+            });
+
+            totalInterviewsEl.textContent = sessions.length;
+            totalQuestionsEl.textContent = totalQuestions;
+
+            if (allScores.length > 0) {
+
+                const average =
+                    allScores.reduce((sum, score) => sum + score, 0) /
+                    allScores.length;
+
+                averageScoreEl.textContent =
+                    Math.round(average) + "/100";
+
+                bestScoreEl.textContent =
+                    Math.max(...allScores) + "/100";
+
+            } else {
+
+                averageScoreEl.textContent = "--";
+                bestScoreEl.textContent = "--";
+
+            }
+
+            chart.innerHTML = "";
+
+            const chartSessions = interviewScores
+                .filter(item => item.average !== null)
+                .reverse()
+                .slice(-7);
+
+            if (chartSessions.length === 0) {
+
+                chart.textContent =
+                    "No evaluated interviews yet. Complete an AI-evaluated interview to see your performance chart.";
+
+            } else {
+
+                chartSessions.forEach((session, index) => {
+
+                    const barItem = document.createElement("div");
+                    barItem.className = "bar-item";
+
+                    const scoreLabel = document.createElement("strong");
+                    scoreLabel.textContent =
+                        Math.round(session.average) + "%";
+
+                    const track = document.createElement("div");
+                    track.className = "bar-track";
+
+                    const fill = document.createElement("div");
+                    fill.className = "bar-fill";
+                    fill.style.height = session.average + "%";
+
+                    track.appendChild(fill);
+
+                    const label = document.createElement("p");
+                    label.textContent = "Session " + (index + 1);
+
+                    barItem.append(scoreLabel, track, label);
+                    chart.appendChild(barItem);
+
+                });
+
+            }
+
+            if (allScores.length === 0) {
+
+                message.textContent =
+                    "Start completing AI-evaluated mock interviews to track your performance.";
+
+            } else {
+
+                const average =
+                    allScores.reduce((sum, score) => sum + score, 0) /
+                    allScores.length;
+
+                if (average >= 80) {
+
+                    message.textContent =
+                        "Excellent performance! Keep practicing to maintain your interview skills.";
+
+                } else if (average >= 60) {
+
+                    message.textContent =
+                        "Good progress! Focus on improving your weaker areas and keep practicing.";
+
+                } else {
+
+                    message.textContent =
+                        "Keep learning and practicing. Review your AI feedback after every interview to improve.";
+
+                }
+
+            }
+
+        } catch (error) {
+
+            console.error("Analytics error:", error);
+
+            chart.textContent =
+                "Unable to load performance analytics.";
+
+            message.textContent =
+                "Please try refreshing the dashboard.";
+
+        }
+    }
+
+    // Logout
+
+    document.getElementById("logoutButton")
+        .addEventListener("click", async () => {
+
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+                alert(error.message);
+                return;
+            }
+
+            window.location.href = "login.html";
+
+        });
+
+    // Navigate to Voice Mock Interview
+
+    document.getElementById("startInterview")
+        .addEventListener("click", () => {
+            window.location.href = "interview.html";
+        });
+
+    // Navigate to Interview History
+
+    document.getElementById("historyButton")
+        .addEventListener("click", () => {
+            window.location.href = "history.html";
+        });
+
+    // Navigate to My Profile
+
+    document.getElementById("profileButton")
+        .addEventListener("click", () => {
+            window.location.href = "profile.html";
+        });
+
+    loadDashboard();
+
+</script>
+
+</body>
+</html>

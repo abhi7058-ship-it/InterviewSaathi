@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Practice | InterviewSaathi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        .back-btn {
+            color: #38bdf8;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            padding: 9px 15px;
+            border-radius: 7px;
+        }
+
+        .back-btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .selectors {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #e2e8f0;
+            font-weight: bold;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            font-size: 15px;
+        }
+
+        select:focus, textarea:focus {
+            outline: 2px solid #38bdf8;
+        }
+
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .question-box {
+            background: #0f172a;
+            border-left: 4px solid #38bdf8;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            min-height: 110px;
+        }
+
+        .question-box h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .question-box p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        button {
+            padding: 12px 17px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .secondary {
+            background: #334155;
+            color: white;
+        }
+
+        .danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .save-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .status {
+            margin-top: 18px;
+            line-height: 1.5;
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .feedback-box {
+            display: none;
+            margin-top: 22px;
+            padding: 22px;
+            background: #0f172a;
+            border: 1px solid #38bdf8;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .feedback-box h2 {
+            color: #38bdf8;
+            margin-bottom: 14px;
+        }
+
+        .feedback-box h3 {
+            color: #7dd3fc;
+            margin: 16px 0 7px;
+        }
+
+        .score {
+            font-size: 30px;
+            font-weight: bold;
+            color: #4ade80;
+            margin-bottom: 10px;
+        }
+
+        .feedback-box ul {
+            padding-left: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .selectors {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .question-box p {
+                font-size: 16px;
+            }
+
+            button {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h2>InterviewSaathi</h2>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+    </header>
+
+    <main class="card">
+
+        <h1>Interview Practice</h1>
+
+        <p class="subtitle">
+            Practice interview questions, speak your answers, and save your
+            interview session to your account.
+        </p>
+
+        <div class="selectors">
+
+            <div>
+                <label for="category">Interview Category</label>
+
+                <select id="category">
+                    <option value="hr">HR Interview</option>
+                    <option value="technical">Technical Interview</option>
+                    <option value="general">General Interview</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="language">Language</label>
+
+                <select id="language">
+                    <option value="en-IN">English</option>
+                    <option value="hi-IN">Hindi</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="question-info">
+            <span id="categoryLabel">HR Interview</span>
+            <span id="questionCounter">Question 1 of 5</span>
+        </div>
+
+        <div class="question-box">
+
+            <h3>Interview Question</h3>
+
+            <p id="questionText"></p>
+
+        </div>
+
+        <div class="button-group">
+
+            <button class="primary" id="listenBtn">
+                🔊 Listen to Question
+            </button>
+
+            <button class="secondary" id="micBtn">
+                🎤 Speak Answer
+            </button>
+
+        </div>
+
+        <br>
+
+        <label for="answer">Your Answer</label>
+
+        <textarea
+            id="answer"
+            placeholder="Type your answer here or use the microphone..."
+        ></textarea>
+
+        <div class="button-group">
+
+            <button class="primary" id="submitBtn">
+                Submit Answer
+            </button>
+
+            <button class="danger" id="clearBtn">
+                Clear Answer
+            </button>
+
+            <button class="primary" id="evaluateBtn">
+                ✨ Evaluate with AI
+            </button>
+
+        </div>
+
+        <section id="feedbackBox" class="feedback-box" aria-live="polite">
+            <h2>AI Interview Feedback</h2>
+            <p id="feedbackScore" class="score"></p>
+
+            <h3>Strengths</h3>
+            <ul id="feedbackStrengths"></ul>
+
+            <h3>Areas for Improvement</h3>
+            <ul id="feedbackImprovements"></ul>
+
+            <h3>Suggested Answer</h3>
+            <p id="feedbackSuggested"></p>
+
+            <h3>Overall Feedback</h3>
+            <p id="feedbackOverall"></p>
+        </section>
+
+        <div class="button-group">
+
+            <button class="secondary" id="previousBtn">
+                ← Previous
+            </button>
+
+            <button class="secondary" id="nextBtn">
+                Next →
+            </button>
+
+        </div>
+
+        <p class="note">
+            Your answers are temporarily kept while this page is open.
+            Select "Finish Interview & Save" to store this session in Supabase.
+        </p>
+
+        <div class="button-group">
+
+            <button class="save-btn" id="finishBtn">
+                Finish Interview & Save
+            </button>
+
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    </main>
+
+</div>
+
+<script type="module">
+
+    import { supabase } from "./supabase.js";
+
+    // Interview questions
+    const questions = {
+
+        hr: {
+            "en-IN": [
+                "Tell me about yourself.",
+                "What are your strengths and weaknesses?",
+                "Why should we hire you?",
+                "Where do you see yourself in five years?",
+                "Why do you want to work with our company?"
+            ],
+
+            "hi-IN": [
+                "अपने बारे में बताइए।",
+                "आपकी ताकत और कमजोरियां क्या हैं?",
+                "हम आपको नौकरी क्यों दें?",
+                "आप खुद को पांच साल बाद कहां देखते हैं?",
+                "आप हमारी कंपनी में काम क्यों करना चाहते हैं?"
+            ]
+        },
+
+        technical: {
+            "en-IN": [
+                "What is the difference between Java and Python?",
+                "Explain the four main principles of Object-Oriented Programming.",
+                "What is the difference between frontend and backend development?",
+                "What is a database and why is it used?",
+                "What is the difference between supervised and unsupervised learning?"
+            ],
+
+            "hi-IN": [
+                "Java और Python में क्या अंतर है?",
+                "Object-Oriented Programming के चार मुख्य सिद्धांत समझाइए।",
+                "Frontend और Backend Development में क्या अंतर है?",
+                "Database क्या है और इसका उपयोग क्यों किया जाता है?",
+                "Supervised और Unsupervised Learning में क्या अंतर है?"
+            ]
+        },
+
+        general: {
+            "en-IN": [
+                "What motivates you to learn new things?",
+                "How do you handle challenges?",
+                "Tell me about a project you have worked on.",
+                "How do you manage your time?",
+                "Do you prefer working independently or in a team? Why?"
+            ],
+
+            "hi-IN": [
+                "आपको नई चीजें सीखने के लिए क्या प्रेरित करता है?",
+                "आप चुनौतियों का सामना कैसे करते हैं?",
+                "आपने जिस प्रोजेक्ट पर काम किया है उसके बारे में बताइए।",
+                "आप अपने समय का प्रबंधन कैसे करते हैं?",
+                "आप अकेले काम करना पसंद करते हैं या टीम में? क्यों?"
+            ]
+        }
+
+    };
+
+    // HTML elements
+    const category = document.getElementById("category");
+    const language = document.getElementById("language");
+    const questionText = document.getElementById("questionText");
+    const questionCounter = document.getElementById("questionCounter");
+    const categoryLabel = document.getElementById("categoryLabel");
+    const answer = document.getElementById("answer");
+    const status = document.getElementById("status");
+
+    const previousBtn = document.getElementById("previousBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const listenBtn = document.getElementById("listenBtn");
+    const micBtn = document.getElementById("micBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const evaluateBtn = document.getElementById("evaluateBtn");
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackScore = document.getElementById("feedbackScore");
+    const feedbackStrengths = document.getElementById("feedbackStrengths");
+    const feedbackImprovements = document.getElementById("feedbackImprovements");
+    const feedbackSuggested = document.getElementById("feedbackSuggested");
+    const feedbackOverall = document.getElementById("feedbackOverall");
+
+    let currentIndex = 0;
+
+    // Answers and AI evaluations are kept separately for each category and language.
+    const savedAnswers = {};
+    const savedEvaluations = {};
+
+    function getSessionKey() {
+        return `${category.value}-${language.value}`;
+    }
+
+    function getCurrentQuestions() {
+        return questions[category.value][language.value];
+    }
+
+    function getCurrentAnswerKey() {
+        return `${getSessionKey()}-${currentIndex}`;
+    }
+
+    function getSavedAnswer() {
+        return savedAnswers[getCurrentAnswerKey()] || "";
+    }
+
+    function updateQuestion() {
+
+        const currentQuestions = getCurrentQuestions();
+
+        questionText.textContent = currentQuestions[currentIndex];
+
+        questionCounter.textContent =
+            `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+
+        const categoryNames = {
+            hr: "HR Interview",
+            technical: "Technical Interview",
+            general: "General Interview"
+        };
+
+        categoryLabel.textContent = categoryNames[category.value];
+
+        answer.value = getSavedAnswer();
+
+        const savedEvaluation = savedEvaluations[getCurrentAnswerKey()];
+        if (savedEvaluation) {
+            displayFeedback(savedEvaluation);
+        } else {
+            feedbackBox.style.display = "none";
+        }
+
+        previousBtn.disabled = currentIndex === 0;
+
+        nextBtn.disabled = currentIndex === currentQuestions.length - 1;
+
+        status.textContent = "";
+    }
+
+    // Display an AI evaluation in the feedback section.
+    function displayFeedback(result) {
+        feedbackScore.textContent = `Score: ${result.score}/100`;
+
+        feedbackStrengths.replaceChildren();
+        (result.strengths || []).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            feedbackStrengths.appendChild(li);
+        });
+
+        feedbackImprovements.replaceChildren();
+        (result.improvements || []).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            feedbackImprovements.appendChild(li);
+        });
+
+        feedbackSuggested.textContent = result.suggested_answer || "No suggested answer provided.";
+        feedbackOverall.textContent = result.overall_feedback || "No overall feedback provided.";
+        feedbackBox.style.display = "block";
+    }
+
+    // Save the current answer. If it changes, discard its outdated evaluation.
+    function saveCurrentAnswer() {
+        const answerKey = getCurrentAnswerKey();
+        const newAnswer = answer.value.trim();
+
+        if (savedAnswers[answerKey] !== newAnswer) {
+            delete savedEvaluations[answerKey];
+        }
+
+        savedAnswers[answerKey] = newAnswer;
+    }
+
+    // Category and language selection
+    category.addEventListener("change", () => {
+
+        currentIndex = 0;
+        updateQuestion();
+
+    });
+
+    language.addEventListener("change", () => {
+
+        currentIndex = 0;
+        updateQuestion();
+
+    });
+
+    // Submit answer
+    submitBtn.addEventListener("click", () => {
+
+        saveCurrentAnswer();
+
+        if (!answer.value.trim()) {
+            status.textContent = "Please enter or speak an answer first.";
+            return;
+        }
+
+        status.textContent = "Answer saved for this question. You can move to the next question.";
+
+    });
+
+    // Evaluate the current answer using the InterviewSaathi backend.
+    evaluateBtn.addEventListener("click", async () => {
+        saveCurrentAnswer();
+
+        const currentAnswer = answer.value.trim();
+
+        if (!currentAnswer) {
+            status.textContent = "Please enter or speak an answer before requesting AI feedback.";
+            feedbackBox.style.display = "none";
+            return;
+        }
+
+        evaluateBtn.disabled = true;
+        evaluateBtn.textContent = "Evaluating...";
+        status.textContent = "Gemini AI is evaluating your answer. Please wait...";
+        feedbackBox.style.display = "none";
+
+        try {
+            const response = await fetch("http://localhost:3000/evaluate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    question: questionText.textContent,
+                    answer: currentAnswer,
+                    language: language.value,
+                    category: category.value
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "AI evaluation failed.");
+            }
+
+            if (
+                typeof result.score !== "number" ||
+                !Array.isArray(result.strengths) ||
+                !Array.isArray(result.improvements)
+            ) {
+                throw new Error("The AI returned an unexpected response. Please try again.");
+            }
+
+            // Keep the evaluation with this question so it can be saved to Supabase.
+            savedEvaluations[getCurrentAnswerKey()] = result;
+            displayFeedback(result);
+            status.textContent = "Your AI feedback is ready and will be saved with this interview.";
+
+        } catch (error) {
+            console.error("AI evaluation request error:", error);
+            status.textContent = error.message +
+                " Make sure the InterviewSaathi backend is running.";
+        } finally {
+            evaluateBtn.disabled = false;
+            evaluateBtn.textContent = "✨ Evaluate with AI";
+        }
+    });
+
+    // Clear answer
+    clearBtn.addEventListener("click", () => {
+
+        answer.value = "";
+        saveCurrentAnswer();
+
+        status.textContent = "Answer cleared.";
+
+    });
+
+    // Previous question
+    previousBtn.addEventListener("click", () => {
+
+        saveCurrentAnswer();
+
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateQuestion();
+        }
+
+    });
+
+    // Next question
+    nextBtn.addEventListener("click", () => {
+
+        saveCurrentAnswer();
+
+        if (currentIndex < getCurrentQuestions().length - 1) {
+            currentIndex++;
+            updateQuestion();
+        }
+
+    });
+
+    // Listen to question using browser speech synthesis
+    listenBtn.addEventListener("click", () => {
+
+        if (!("speechSynthesis" in window)) {
+            status.textContent = "Speech is not supported in this browser.";
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(
+            questionText.textContent
+        );
+
+        speech.lang = language.value;
+        speech.rate = 0.9;
+
+        window.speechSynthesis.speak(speech);
+
+    });
+
+    // Speech recognition
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    let recognition;
+
+    if (SpeechRecognition) {
+
+        recognition = new SpeechRecognition();
+
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onstart = () => {
+            status.textContent = "Listening... Speak your answer.";
+            micBtn.textContent = "🎤 Listening...";
+        };
+
+        recognition.onresult = (event) => {
+
+            const spokenText = event.results[0][0].transcript;
+
+            answer.value = answer.value
+                ? answer.value + " " + spokenText
+                : spokenText;
+
+            saveCurrentAnswer();
+
+            status.textContent = "Your speech has been converted into text.";
+
+        };
+
+        recognition.onerror = (event) => {
+
+            status.textContent = "Microphone error: " + event.error;
+
+        };
+
+        recognition.onend = () => {
+
+            micBtn.textContent = "🎤 Speak Answer";
+
+        };
+
+    } else {
+
+        micBtn.disabled = true;
+        micBtn.textContent = "Microphone Not Supported";
+
+    }
+
+    micBtn.addEventListener("click", () => {
+
+        if (recognition) {
+
+            saveCurrentAnswer();
+
+            recognition.lang = language.value;
+            recognition.start();
+
+        }
+
+    });
+
+    // Save interview to Supabase
+    finishBtn.addEventListener("click", async () => {
+
+        saveCurrentAnswer();
+
+        const currentQuestions = getCurrentQuestions();
+        const sessionKey = getSessionKey();
+
+        const sessionAnswers = {};
+
+        currentQuestions.forEach((question, index) => {
+
+            const answerKey = `${sessionKey}-${index}`;
+
+            sessionAnswers[index + 1] = {
+                question: question,
+                answer: savedAnswers[answerKey] || "",
+                evaluation: savedEvaluations[answerKey] || null
+            };
+
+        });
+
+        const answeredCount = Object.values(sessionAnswers)
+            .filter(item => item.answer.trim() !== "")
+            .length;
+
+        if (answeredCount === 0) {
+
+            status.textContent =
+                "Please answer at least one question before saving your interview.";
+
+            return;
+
+        }
+
+        const confirmed = window.confirm(
+            `Save your ${categoryLabel.textContent} session with ${answeredCount} answered question(s)?`
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        finishBtn.disabled = true;
+        finishBtn.textContent = "Saving...";
+        status.textContent = "Saving your interview session...";
+
+        try {
+
+            // Get currently logged-in user
+            const { data: userData, error: userError } =
+                await supabase.auth.getUser();
+
+            if (userError || !userData.user) {
+
+                throw new Error("Please log in before saving your interview.");
+
+            }
+
+            // Insert interview session into Supabase
+            const { error: insertError } = await supabase
+                .from("interviews")
+                .insert({
+                    user_id: userData.user.id,
+                    category: category.value,
+                    language: language.value,
+                    answers: sessionAnswers
+                });
+
+            if (insertError) {
+                throw insertError;
+            }
+
+            status.textContent =
+                "Success! Your interview session has been saved to your account.";
+
+            finishBtn.textContent = "Saved Successfully";
+
+        } catch (error) {
+
+            console.error("Interview save error:", error);
+
+            status.textContent =
+                "Unable to save interview: " + error.message;
+
+            finishBtn.textContent = "Finish Interview & Save";
+            finishBtn.disabled = false;
+
+        }
+
+    });
+
+    // Load first question
+    updateQuestion();
+
+</script>
+
+</body>
+</html>

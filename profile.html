@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | InterviewSaathi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    min-height: 100vh;
+}
+
+.navbar {
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #38bdf8;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 27px;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.profile {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    background: #0f172a;
+    color: #38bdf8;
+    border: 1px solid #334155;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.profile-header h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 16px;
+    color: #38bdf8;
+    margin: 25px 0 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #334155;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    margin-bottom: 3px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #cbd5e1;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    background: #0f172a;
+    color: white;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #38bdf8;
+}
+
+select option {
+    background: #1e293b;
+    color: white;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.save-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+#status {
+    font-size: 13px;
+    color: #4ade80;
+}
+
+.error {
+    color: #f87171 !important;
+}
+
+.view-section {
+    display: none;
+}
+
+.view-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.view-item {
+    min-width: 0;
+}
+
+.view-item.full {
+    grid-column: 1 / -1;
+}
+
+.view-item label {
+    color: #94a3b8;
+    margin-bottom: 7px;
+}
+
+.view-item p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.view-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+#loading {
+    color: #cbd5e1;
+    padding: 20px 0;
+}
+
+@media(max-width: 600px) {
+    .form-grid, .view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full, .view-item.full {
+        grid-column: auto;
+    }
+
+    .profile {
+        padding: 20px;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .navbar {
+        padding: 16px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Interview<span>Saathi</span></div>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</nav>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>My Profile</h1>
+        <p>Manage your personal and professional information.</p>
+    </div>
+
+    <div id="loading">Loading your profile...</div>
+
+    <section class="profile" id="profileCard" style="display:none;">
+
+        <div class="profile-header">
+            <div class="avatar" id="avatar">U</div>
+            <div>
+                <h2 id="displayName">Your Name</h2>
+                <p id="displayRole">Complete your profile</p>
+            </div>
+        </div>
+
+        <!-- VIEW MODE -->
+
+        <div class="view-section" id="viewSection">
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="view-grid">
+                <div class="view-item">
+                    <label>Full Name</label>
+                    <p id="v_name"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Email Address</label>
+                    <p id="v_email"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Phone Number</label>
+                    <p id="v_phone"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Location</label>
+                    <p id="v_location"></p>
+                </div>
+            </div>
+
+            <h3 class="section-title">Education Details</h3>
+
+            <div class="view-grid">
+                <div class="view-item">
+                    <label>College / University</label>
+                    <p id="v_college"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Degree</label>
+                    <p id="v_degree"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Branch / Specialization</label>
+                    <p id="v_branch"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Graduation Year</label>
+                    <p id="v_graduation"></p>
+                </div>
+            </div>
+
+            <h3 class="section-title">Technical Skills</h3>
+
+            <div class="view-grid">
+                <div class="view-item full">
+                    <label>Skills</label>
+                    <p id="v_skills"></p>
+                </div>
+            </div>
+
+            <h3 class="section-title">Career Preferences</h3>
+
+            <div class="view-grid">
+                <div class="view-item">
+                    <label>Preferred Job Role</label>
+                    <p id="v_jobRole"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Preferred Work Location</label>
+                    <p id="v_workLocation"></p>
+                </div>
+
+                <div class="view-item">
+                    <label>Experience Level</label>
+                    <p id="v_experience"></p>
+                </div>
+
+                <div class="view-item full">
+                    <label>About Me</label>
+                    <p id="v_about"></p>
+                </div>
+            </div>
+
+            <div class="view-actions">
+                <button type="button" id="editBtn">
+                    Edit Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- EDIT MODE -->
+
+        <form id="profileForm" style="display:none;">
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email">
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+
+                <div class="field">
+                    <label for="location">Location</label>
+                    <input type="text" id="location">
+                </div>
+
+            </div>
+
+            <h3 class="section-title">Education Details</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="college">College / University</label>
+                    <input type="text" id="college">
+                </div>
+
+                <div class="field">
+                    <label for="degree">Degree</label>
+                    <input type="text" id="degree">
+                </div>
+
+                <div class="field">
+                    <label for="branch">Branch / Specialization</label>
+                    <input type="text" id="branch">
+                </div>
+
+                <div class="field">
+                    <label for="graduation">Graduation Year</label>
+                    <input type="number" id="graduation" min="1900" max="2100">
+                </div>
+
+            </div>
+
+            <h3 class="section-title">Technical Skills</h3>
+
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="skills">Your Skills</label>
+                    <textarea id="skills"
+                        placeholder="Java, Python, SQL, HTML, CSS..."></textarea>
+                </div>
+            </div>
+
+            <h3 class="section-title">Career Preferences</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="jobRole">Preferred Job Role</label>
+                    <input type="text" id="jobRole">
+                </div>
+
+                <div class="field">
+                    <label for="workLocation">Preferred Work Location</label>
+                    <select id="workLocation">
+                        <option value="">Select preference</option>
+                        <option>Remote</option>
+                        <option>Work From Office</option>
+                        <option>Hybrid</option>
+                        <option>Any Location</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="experience">Experience Level</label>
+                    <select id="experience">
+                        <option value="">Select experience</option>
+                        <option>Fresher</option>
+                        <option>Internship Experience</option>
+                        <option>1-2 Years</option>
+                        <option>2+ Years</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="about">About Me</label>
+                    <textarea id="about"
+                        placeholder="Write a short professional introduction..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="save-area">
+                <span id="status"></span>
+
+                <button type="button" id="cancelBtn"
+                    style="background:#475569;">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveBtn">
+                    Save Profile
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// ====================================
+// SUPABASE CONFIGURATION
+// ====================================
+
+// Enter your existing Supabase project URL and
+// publishable (anon) key here.
+
+const SUPABASE_URL = "https://iyaedcmfhiyjgshfdriu.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_f5RT6xsH5JkMqr_tWb8rcw_V2_IhcaQ";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+// ====================================
+// ELEMENTS AND FIELDS
+// ====================================
+
+const form = document.getElementById("profileForm");
+const viewSection = document.getElementById("viewSection");
+const profileCard = document.getElementById("profileCard");
+const loading = document.getElementById("loading");
+
+const fields = [
+    "name",
+    "email",
+    "phone",
+    "location",
+    "college",
+    "degree",
+    "branch",
+    "graduation",
+    "skills",
+    "jobRole",
+    "workLocation",
+    "experience",
+    "about"
+];
+
+let currentUserId = null;
+let hasSavedProfile = false;
+let savedProfile = {};
+
+// ====================================
+// FIELD MAPPING
+// ====================================
+
+function getProfileData() {
+
+    return {
+        id: currentUserId,
+        full_name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        college: document.getElementById("college").value.trim(),
+        degree: document.getElementById("degree").value.trim(),
+        branch: document.getElementById("branch").value.trim(),
+        graduation_year: document.getElementById("graduation").value
+            ? Number(document.getElementById("graduation").value)
+            : null,
+        skills: document.getElementById("skills").value.trim(),
+        preferred_job_role: document.getElementById("jobRole").value.trim(),
+        work_location: document.getElementById("workLocation").value,
+        experience: document.getElementById("experience").value,
+        about: document.getElementById("about").value.trim()
+    };
+}
+
+// ====================================
+// FILL FORM WITH SAVED INFORMATION
+// ====================================
+
+function fillForm(data) {
+
+    const mapping = {
+        name: "full_name",
+        email: "email",
+        phone: "phone",
+        location: "location",
+        college: "college",
+        degree: "degree",
+        branch: "branch",
+        graduation: "graduation_year",
+        skills: "skills",
+        jobRole: "preferred_job_role",
+        workLocation: "work_location",
+        experience: "experience",
+        about: "about"
+    };
+
+    fields.forEach(id => {
+
+        const value = data[mapping[id]];
+
+        document.getElementById(id).value =
+            value === null || value === undefined ? "" : value;
+
+    });
+
+}
+
+// ====================================
+// UPDATE PROFILE HEADER
+// ====================================
+
+function updateHeader(data) {
+
+    const name = data.full_name || "Your Name";
+
+    document.getElementById("displayName").textContent = name;
+
+    document.getElementById("avatar").textContent =
+        name.split(/\s+/)
+            .map(word => word[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase();
+
+    document.getElementById("displayRole").textContent =
+        [data.degree, data.branch]
+            .filter(Boolean)
+            .join(" | ") || "Complete your profile";
+
+}
+
+// ====================================
+// DISPLAY SAVED PROFILE
+// ====================================
+
+function showProfile(data) {
+
+    savedProfile = data;
+    hasSavedProfile = true;
+
+    updateHeader(data);
+
+    const mapping = {
+        name: "full_name",
+        email: "email",
+        phone: "phone",
+        location: "location",
+        college: "college",
+        degree: "degree",
+        branch: "branch",
+        graduation: "graduation_year",
+        skills: "skills",
+        jobRole: "preferred_job_role",
+        workLocation: "work_location",
+        experience: "experience",
+        about: "about"
+    };
+
+    fields.forEach(id => {
+
+        const value = data[mapping[id]];
+
+        document.getElementById("v_" + id).textContent =
+            value === null || value === undefined || value === ""
+                ? "Not added"
+                : value;
+
+    });
+
+    form.style.display = "none";
+    viewSection.style.display = "block";
+
+}
+
+// ====================================
+// SHOW EDIT FORM
+// ====================================
+
+function showEditForm() {
+
+    fillForm(savedProfile);
+
+    viewSection.style.display = "none";
+    form.style.display = "block";
+
+    document.getElementById("saveBtn").textContent =
+        hasSavedProfile ? "Save Changes" : "Save Profile";
+
+    document.getElementById("status").textContent = "";
+    document.getElementById("status").className = "";
+
+}
+
+// ====================================
+// LOAD PROFILE FROM SUPABASE
+// ====================================
+
+async function loadProfile() {
+
+    try {
+
+        const { data: authData, error: authError } =
+            await db.auth.getUser();
+
+        if (authError || !authData.user) {
+
+            loading.textContent =
+                "Please log in to view your profile.";
+
+            return;
+        }
+
+        currentUserId = authData.user.id;
+
+        const { data, error } = await db
+            .from("profiles")
+            .select("*")
+            .eq("id", currentUserId)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        profileCard.style.display = "block";
+        loading.style.display = "none";
+
+        if (data) {
+
+            showProfile(data);
+
+        } else {
+
+            hasSavedProfile = false;
+
+            const initialData = {
+                full_name: "",
+                email: authData.user.email || "",
+                degree: "",
+                branch: ""
+            };
+
+            savedProfile = initialData;
+
+            fillForm(initialData);
+            updateHeader(initialData);
+
+            viewSection.style.display = "none";
+            form.style.display = "block";
+
+            document.getElementById("saveBtn").textContent =
+                "Save Profile";
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        loading.textContent =
+            "Unable to load profile: " + error.message;
+
+    }
+
+}
+
+// ====================================
+// SAVE OR UPDATE PROFILE
+// ====================================
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const saveBtn = document.getElementById("saveBtn");
+    const status = document.getElementById("status");
+
+    saveBtn.disabled = true;
+    status.className = "";
+    status.textContent = "Saving profile...";
+
+    try {
+
+        if (!currentUserId) {
+            throw new Error("User session not found. Please log in again.");
+        }
+
+        const profile = getProfileData();
+
+        // Upsert updates the existing row using id.
+        // It inserts a row only if one does not exist.
+
+        const { data, error } = await db
+            .from("profiles")
+            .upsert(profile, {
+                onConflict: "id"
+            })
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        showProfile(data);
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.textContent = error.message;
+        status.className = "error";
+
+    } finally {
+
+        saveBtn.disabled = false;
+
+    }
+
+});
+
+// ====================================
+// EDIT BUTTON
+// ====================================
+
+document.getElementById("editBtn").addEventListener(
+    "click",
+    showEditForm
+);
+
+// ====================================
+// CANCEL BUTTON
+// ====================================
+
+document.getElementById("cancelBtn").addEventListener(
+    "click",
+    function() {
+
+        if (hasSavedProfile) {
+
+            showProfile(savedProfile);
+
+        } else {
+
+            form.reset();
+            updateHeader({
+                full_name: "",
+                degree: "",
+                branch: ""
+            });
+
+        }
+
+    }
+);
+
+// ====================================
+// INITIALIZE
+// ====================================
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
