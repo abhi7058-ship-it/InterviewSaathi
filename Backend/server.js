@@ -6,7 +6,7 @@ require("dotenv").config();
 const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Gemini AI setup
 const ai = new GoogleGenAI({
@@ -145,6 +145,6 @@ Return only valid JSON. Do not use Markdown code fences.
 });
 
 // Start server
-app.listen(PORT, () => {
-    console.log(`InterviewSaathi backend running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`InterviewSaathi backend running on port ${PORT}`);
 });
