@@ -190,10 +190,11 @@
 
             try {
                 const { data, error } = await supabase.auth.signUp({
-                    email,
-                    password,
-                    options: {
-                        data: {
+    email,
+    password,
+    options: {
+        emailRedirectTo: "https://interviewsaathi.netlify.app/confirmed.html",
+        data: {
                             full_name,
                             college,
                             degree,
