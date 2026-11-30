@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Confirmation | InterviewSaathi</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b1120;
+      color: #f1f5f9;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      margin: 20px;
+      padding: 36px 24px;
+      background: #172033;
+      border-radius: 16px;
+    }
+    h1 { color: #67e8f9; }
+    p { line-height: 1.6; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="title">Confirming your email...</h1>
+    <p id="message">Please wait while we verify your confirmation.</p>
+  </main>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    const title = document.getElementById("title");
+    const message = document.getElementById("message");
+
+    async function confirmEmail() {
+      try {
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error || !data.session?.user?.email_confirmed_at) {
+          throw error || new Error("No confirmed session");
+        }
+
+        title.textContent = "Email confirmed successfully!";
+        message.textContent =
+          "Your email address has been verified. You can close this page.";
+      } catch {
+        title.textContent = "Confirmation could not be verified";
+        message.textContent =
+          "Please open the confirmation link from your email again.";
+      }
+    }
+
+    confirmEmail();
+  </script>
+</body>
+</html>
